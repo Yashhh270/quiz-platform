@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>Admin Page</h1>
+    <input type="text" id="access-key" placeholder="                  Enter Access Key" />
+    <input type="number" id="num-questions" placeholder="               Number of Questions" />
+    <button id="create-questions-btn">Create Questions</button>
+    <div id="questions-container"></div>
+    <button id="submit-btn">Submit Questions</button>
+
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script>
+        const socket = io(); // Initialize Socket.IO connection
+
+        document.getElementById('create-questions-btn').addEventListener('click', () => {
+            const numQuestions = document.getElementById('num-questions').value;
+            const container = document.getElementById('questions-container');
+            container.innerHTML = ''; // Clear existing questions
+
+            for (let i = 0; i < numQuestions; i++) {
+                const questionDiv = document.createElement('div');
+                questionDiv.innerHTML = `
+                    <input type="text" placeholder="Question ${i + 1}" class="question-input" />
+                    <input type="text" placeholder="Option A" class="option-input" />
+                    <input type="text" placeholder="Option B" class="option-input" />
+                    <input type="text" placeholder="Option C" class="option-input" />
+                    <input type="text" placeholder="Option D" class="option-input" />
+                    <input type="text" placeholder="Correct Answer" class="correct-answer-input" />
+                `;
+                container.appendChild(questionDiv);
+            }
+        });
+
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            const accessKey = document.getElementById('access-key').value;
+            const questionInputs = document.querySelectorAll('.question-input');
+            const optionInputs = document.querySelectorAll('.option-input');
+            const correctAnswerInputs = document.querySelectorAll('.correct-answer-input');
+
+            const questions = [];
+            questionInputs.forEach((input, index) => {
+                questions.push({
+                    question: input.value,
+                    options: [
+                        optionInputs[index * 4].value,
+                        optionInputs[index * 4 + 1].value,
+                        optionInputs[index * 4 + 2].value,
+                        optionInputs[index * 4 + 3].value
+                    ],
+                    correctAnswer: correctAnswerInputs[index].value
+                });
+            });
+
+            socket.emit('submitNewQuestions', { questions, accessKey });
+            alert('Questions submitted!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1> Quiz </h1>
+    <div class="quiz-container" style="display: none;">
+        <h2 id="question-title"></h2>
+        <ul id="options-list"></ul>
+        <button id="submit-btn">Submit Answer</button>
+        <button id="end-quiz-btn">End Quiz</button>
+    </div>
+    <div class="access-key-container">
+        <input type="text" id="access-key-input" placeholder="                    Enter Access Key  " />
+        <button id="submit-access-key">Submit Access Key</button>
+    </div>
+
+    <!-- Include Socket.IO Client Library -->
+    <script src="/socket.io/socket.io.js"></script>
+        <script src="quiz-script.js"></script>
+</body>
+</html>

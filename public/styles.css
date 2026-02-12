@@ -1,0 +1,109 @@
+/* General body styling */
+body {
+    background-color: #1a1a1a; /* Darker background for a sleeker look */
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    color: #f0f0f0;
+}
+
+/* Heading styling */
+h1 {
+    color: #f0f0f0;
+    margin-bottom: 25px;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Quiz container styling */
+.quiz-container {
+    background-color: rgba(50, 50, 50, 0.8); /* Darker translucent gray */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* List of options styling */
+#options-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 20px 0;
+    width: 100%;
+}
+
+#options-list li {
+    background-color: rgba(80, 80, 80, 0.7); /* Darker gray */
+    color: #f0f0f0;
+    margin: 8px 0;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: box-shadow 0.3s, background-color 0.3s, transform 0.1s;
+    text-align: center;
+    font-size: 1rem;
+}
+
+/* Glow effect for the selected option */
+#options-list li.selected {
+    box-shadow: 0 0 15px rgba(0, 200, 100, 0.8); /* Green glow */
+    background-color: rgba(60, 60, 60, 0.9);
+}
+
+/* Option hover effect */
+#options-list li:hover {
+    background-color: rgba(100, 100, 100, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Input field styling */
+input[type="text"], input[type="number"] {
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    margin: 12px 0;
+    font-size: 1rem;
+    width: 100%;
+    background-color: rgba(70, 70, 70, 0.6);
+    color: #f0f0f0;
+    text-align: center;
+}
+
+input[type="text"]::placeholder,
+input[type="number"]::placeholder {
+    color: #a0a0a0;
+}
+
+/* Button styling */
+button {
+    background-color: #555;
+    color: #f0f0f0;
+    border: none;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin: 8px 0;
+    width: 100%;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+button:hover {
+    background-color: #777;
+    transform: translateY(-2px);
+}
+
+/* Button focus styling */
+button:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+}
